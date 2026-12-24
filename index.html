@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>READING FRAME</title>
 <meta name="description" content="Plays real genes as music. Three letters make a number, three numbers make a note.">
-<meta name="theme-color" content="#bdd0da">
+<meta name="theme-color" content="#eef3f3">
+<script>
+  // Before the first paint: the saved choice, or else what the system asks for.
+  (() => {
+    let saved; try { saved = localStorage.getItem('reading-frame-theme'); } catch {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="src/style.css">
 </head>
@@ -29,12 +36,13 @@
     <button id="wav">Save WAV</button>
     <button id="mid">Save MIDI</button>
     <button id="midiout">MIDI out</button>
+    <button id="theme"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.500a7.500 7.500 0 0 1 0 15z" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main>
   <section class="film" aria-label="Genes">
     <div id="tabs" role="tablist" aria-label="Genes on the film"></div>
-    <canvas id="gel" role="img" aria-label="A sequencing film. Each gene has four lanes, A C G T, scrolling past a red reading line"></canvas>
+    <canvas id="gel" role="img" aria-label="A sequencing film. Each gene has four lanes, A C G T, scrolling past a reading line"></canvas>
   </section>
   <aside id="side">
     <div id="empty" hidden><p>The film is blank. Add a gene to hear it.</p></div>

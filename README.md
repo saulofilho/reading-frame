@@ -29,6 +29,14 @@ lets it.
 The opening piece uses step, octave and chance set by hand. Its notes and force
 come from the genes.
 
+## Light and dark
+
+![The same genes as orange bands on a violet gel](media/gel.jpg)
+
+Light is an X-ray film on a light box. Dark is a stained gel glowing under
+ultraviolet. The page follows the system until you press the round button at the
+end of the top bar, and then remembers your choice.
+
 ## Voicings
 
 - **Line**: one note at a time.

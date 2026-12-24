@@ -198,6 +198,20 @@ $('midiout').onclick = async () => {
   } catch { say('MIDI was not allowed. You can change that in the site settings.'); }
 };
 
+function setTheme(name, keep) {
+  document.documentElement.dataset.theme = name;
+  film.setLook(name);
+  document.querySelector('meta[name=theme-color]').content = name === 'dark' ? '#0d0b18' : '#eef3f3';
+  $('theme').ariaLabel = $('theme').title = name === 'dark' ? 'Switch to the light film' : 'Switch to the dark gel';
+  if (keep) try { localStorage.setItem('reading-frame-theme', name); } catch { /* private window: lasts until reload */ }
+}
+$('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  let saved; try { saved = localStorage.getItem('reading-frame-theme'); } catch { /* same */ }
+  if (!saved) setTheme(e.matches ? 'dark' : 'light');
+});
+setTheme(document.documentElement.dataset.theme);
+
 // --- adding genes
 
 const msg = (text, busy) => { $('msg').textContent = text; $('msg').className = busy ? 'busy' : ''; };
