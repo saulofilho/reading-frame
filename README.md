@@ -61,6 +61,10 @@ BAM files are not supported.
 Save the first two minutes as WAV, the first three as MIDI, or play an external
 instrument over MIDI with one channel for each gene.
 
+## Install it
+
+READING FRAME is an app: install it from the browser menu ("Install", or "Add to Home Screen" on a phone) and it opens in its own window, also without internet. `sw.js` lists the files it keeps; it is generated, and needs a rebuild when a file is added, renamed or removed.
+
 ## Run
 
 ```bash
